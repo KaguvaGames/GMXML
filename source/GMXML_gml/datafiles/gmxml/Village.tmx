@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="32" height="18" tilewidth="32" tileheight="32" infinite="0" nextlayerid="5" nextobjectid="9">
+ <properties>
+  <property name="music" value="village &amp; river"/>
+  <property name="weather">light rain,
+fog in the evening</property>
+ </properties>
+ <tileset firstgid="1" name="village" tilewidth="32" tileheight="32" tilecount="8" columns="8">
+  <image source="village.png" width="256" height="32"/>
+  <tile id="0" type="grass">
+   <properties>
+    <property name="colour" type="color" value="#5c9a4a"/>
+    <property name="solid" type="bool" value="false"/>
+   </properties>
+  </tile>
+  <tile id="1" type="water">
+   <properties>
+    <property name="colour" type="color" value="#3f7fb5"/>
+    <property name="solid" type="bool" value="true"/>
+   </properties>
+  </tile>
+  <tile id="2" type="sand">
+   <properties>
+    <property name="colour" type="color" value="#d8c383"/>
+    <property name="solid" type="bool" value="false"/>
+   </properties>
+  </tile>
+  <tile id="3" type="tree">
+   <properties>
+    <property name="colour" type="color" value="#2f6b36"/>
+    <property name="solid" type="bool" value="true"/>
+   </properties>
+  </tile>
+  <tile id="4" type="wall">
+   <properties>
+    <property name="colour" type="color" value="#c9a27a"/>
+    <property name="solid" type="bool" value="true"/>
+   </properties>
+  </tile>
+  <tile id="5" type="roof">
+   <properties>
+    <property name="colour" type="color" value="#a8483c"/>
+    <property name="solid" type="bool" value="true"/>
+   </properties>
+  </tile>
+  <tile id="6" type="path">
+   <properties>
+    <property name="colour" type="color" value="#b59a6d"/>
+    <property name="solid" type="bool" value="false"/>
+   </properties>
+  </tile>
+  <tile id="7" type="flower">
+   <properties>
+    <property name="colour" type="color" value="#e08fb0"/>
+    <property name="solid" type="bool" value="false"/>
+   </properties>
+  </tile>
+ </tileset>
+ <layer id="1" name="ground" width="32" height="18">
+  <data encoding="csv">
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,2,2,2,3,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,2,2,2,3,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,2,2,2,3,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,2,2,2,3,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,7,1,1,1,1,1,1,1,1,1,1,1,1,3,2,2,2,3,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,7,1,1,1,1,1,1,1,1,1,1,1,1,3,2,2,2,3,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,7,1,1,1,1,1,1,1,1,1,1,1,1,3,2,2,2,3,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,7,1,1,1,1,1,1,1,1,1,1,1,3,2,2,2,3,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,7,1,1,1,1,1,1,1,1,1,1,1,3,2,2,2,3,1,1,1,1,1,1,
+1,1,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,1,
+1,1,1,1,1,1,1,1,1,7,1,1,1,1,1,1,1,1,1,1,3,2,2,2,3,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,7,1,1,1,1,1,1,1,1,1,3,2,2,2,3,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,7,1,1,1,1,1,1,1,1,1,3,2,2,2,3,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,7,1,1,1,1,1,1,1,1,1,3,2,2,2,3,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,7,1,1,1,1,1,1,1,1,1,1,3,2,2,2,3,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,2,2,2,3,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,2,2,2,3,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,2,2,2,3,1,1,1,1,1,1
+</data>
+ </layer>
+ <layer id="2" name="things" width="32" height="18" opacity="0.9">
+  <data encoding="csv">
+4,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,4,0,0,0,0,0,0,8,0,0,0,4,0,0,0,0,0,0,0,0,0,0,4,0,8,0,
+0,4,0,0,0,0,0,0,0,8,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0,0,0,0,0,
+0,0,0,0,0,8,0,4,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,4,0,0,
+0,8,4,0,6,6,6,6,0,0,0,0,0,4,0,0,0,0,8,0,0,0,0,0,0,0,0,6,6,6,6,0,
+0,0,0,0,6,6,6,6,4,0,0,0,6,6,6,6,0,0,0,4,0,0,0,0,0,0,0,6,6,6,6,8,
+0,0,0,4,5,5,5,5,0,0,8,0,6,6,6,6,0,0,0,0,0,0,0,0,0,0,0,5,5,5,5,0,
+0,0,0,0,0,0,8,0,0,0,0,0,5,5,5,5,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,4,
+0,0,8,0,4,0,0,0,0,0,0,0,0,0,0,4,0,0,0,8,0,0,0,0,0,0,4,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,4,0,0,0,0,0,8,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,4,8,0,0,0,
+4,0,0,0,0,0,0,8,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,8,0,0,0,0,0,0,0,
+0,0,0,8,0,0,4,0,0,0,0,0,6,6,6,6,0,4,0,0,0,0,0,0,0,0,0,0,4,0,0,0,
+0,4,0,0,0,0,0,0,0,0,0,0,6,6,6,6,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,4,0,0,0,0,5,5,5,5,0,0,4,0,0,0,0,0,0,0,0,0,0,4,0,0,
+0,0,4,0,0,0,0,0,8,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,8,0,0,0,0,0,0,
+0,0,0,0,8,0,0,0,4,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,4,0,
+8,0,0,4,0,0,0,0,0,0,0,0,0,0,4,0,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <objectgroup id="3" name="people" color="#ffd166">
+  <object id="1" name="Player" type="start" x="304" y="304">
+   <point/>
+  </object>
+  <object id="2" name="Olga" type="npc" x="200" y="240" width="32" height="32">
+   <properties>
+    <property name="says" value="Have you seen my goat?"/>
+    <property name="gold" type="int" value="12"/>
+   </properties>
+  </object>
+  <object id="3" name="José" type="npc" x="528" y="352" width="32" height="32">
+   <properties>
+    <property name="says" value="The bridge is &quot;closed&quot;."/>
+    <property name="gold" type="int" value="7"/>
+   </properties>
+  </object>
+  <object id="4" name="Goat" type="animal" x="910.5" y="420.25" rotation="15">
+   <ellipse/>
+  </object>
+ </objectgroup>
+ <objectgroup id="4" name="zones">
+  <object id="5" name="pond" type="zone" x="640" y="96">
+   <polygon points="0,0 96,16 128,96 48,128 -32,64"/>
+  </object>
+  <object id="6" name="fence" type="zone" x="352" y="352">
+   <polyline points="0,0 160,0 160,96"/>
+  </object>
+ </objectgroup>
+</map>

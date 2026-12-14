@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>News of the Village</title>
+    <link>https://example.com/village</link>
+    <description>What happened &amp; what will happen</description>
+    <language>en</language>
+    <atom:link href="https://example.com/village/feed.rss" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>The bridge is open again</title>
+      <link>https://example.com/village/3</link>
+      <dc:creator>Olga</dc:creator>
+      <pubDate>Fri, 11 Dec 2026 18:30:00 GMT</pubDate>
+      <category>roads</category>
+      <category>river</category>
+      <guid isPermaLink="false">village-3</guid>
+      <description><![CDATA[<p>After <b>three weeks</b> of work, carts & goats can cross.</p>]]></description>
+    </item>
+    <item>
+      <title>Café Señor Goat opens &#8220;soon&#8221;</title>
+      <link>https://example.com/village/2</link>
+      <dc:creator>José</dc:creator>
+      <pubDate>Wed, 09 Dec 2026 09:00:00 GMT</pubDate>
+      <category>food</category>
+      <guid isPermaLink="false">village-2</guid>
+      <description>&lt;p&gt;Nobody knows when. &#x1F410;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>A goat is missing</title>
+      <link>https://example.com/village/1</link>
+      <dc:creator>Olga</dc:creator>
+      <pubDate>Mon, 07 Dec 2026 12:15:00 GMT</pubDate>
+      <guid isPermaLink="false">village-1</guid>
+      <description/>
+    </item>
+  </channel>
+</rss>

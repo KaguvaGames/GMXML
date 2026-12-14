@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"GMXML_Tools",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"GMXML_Tools",
+  "parent":{"name":"GMXML","path":"folders/GMXML.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

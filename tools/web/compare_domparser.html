@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><title>GMXML's WebAssembly against the browser's DOMParser</title>
+<script src="../../source/GMXML_gml/extensions/GMXML/GMXML.js"></script>
+<script>
+// Open through a local web server. Prints medians of 9 runs to the console
+const X = n => window['__EXT_NATIVE__' + n];
+function median(f) { const t = []; for (let i = 0; i < 9; i++) { const a = performance.now(); f(); t.push(performance.now() - a); } return t.sort((a, b) => a - b)[4].toFixed(2); }
+function compare(n) {
+    let s = '<list>'; for (let i = 0; i < n; i++) s += `<item id="${i}" name="thing">value ${i}</item>`; s += '</list>';
+    const load = X('__xml_load_string'), out = [];
+    out.push(['load', median(() => X('xml_destroy')(load(s, 0))), median(() => new DOMParser().parseFromString(s, 'text/xml'))]);
+    const d = load(s, 0), dom = new DOMParser().parseFromString(s, 'text/xml');
+    let a, b;
+    out.push(['walk, read an attribute of each',
+        median(() => { a = 0; const next = X('__xml_next'), get = X('__xml_attribute_get_number'); for (let e = X('__xml_first_child')(X('xml_root')(d), ''); e; e = next(e, '')) a += get(e, 'id', 0); }),
+        median(() => { b = 0; for (let e = dom.documentElement.firstElementChild; e; e = e.nextElementSibling) b += Number(e.getAttribute('id')); })]);
+    out.push(['XPath //item[@id mod 2 = 0]',
+        median(() => { a = X('__xml_select')(X('__xml_query_adhoc')('//item[@id mod 2 = 0]'), d); }),
+        median(() => { b = dom.evaluate('//item[@id mod 2 = 0]', dom, null, 7, null).snapshotLength; })]);
+    out.push(['save', median(() => { X('__xml_save')(d, 3, 0, ''); a = X('__xml_take_string')(); }), median(() => { b = new XMLSerializer().serializeToString(dom); })]);
+    X('xml_destroy')(d);
+    for (const r of out) console.log(`CMP ${n} elements, ${(s.length / 1024).toFixed(0)} KB | ${r[0]} | wasm ${r[1]} ms | DOM ${r[2]} ms`);
+    console.log('CMP same text: ' + (a === b));
+}
+onload = () => {
+    compare(100); compare(1000); compare(20000);
+    // where the browser's parser gives something else
+    for (const s of ['<!DOCTYPE a [<!ENTITY x "y">]><a>&x;</a>', '<a>&nbsp;</a>', '<a>\n<b></c></a>', '<a x="1" x="2"/>', '<p:a/>']) {
+        const e = new DOMParser().parseFromString(s, 'text/xml'), d = X('__xml_load_string')(s, 0);
+        console.log('CMP ' + JSON.stringify(s) + ' | wasm: ' + (d ? X('xml_get_all_text')(d) || 'loads' : X('xml_last_error')()) + ' | DOM: ' + e.documentElement.textContent.slice(0, 160).replace(/\s+/g, ' '));
+    }
+    console.log('CMP DONE');
+};
+</script>

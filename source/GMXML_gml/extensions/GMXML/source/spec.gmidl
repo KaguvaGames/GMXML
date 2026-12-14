@@ -1,0 +1,396 @@
+[gml_api]
+module GMXML;
+
+// GMXML: read, change, search and write XML. Built on pugixml 1.16.
+//
+// Functions that start with two underscores are the native half of the functions in the script GMXML_Tools, which have the optional
+// arguments and the documentation.
+//
+// Handles: documents, nodes, attributes and compiled queries are numbers above 0. A node has one number as long as it exists, so two
+// handles can be compared with ==. 0 means "nothing there": functions that look for something return it, and every function accepts it
+// and gives back its default (0, "" or false), so calls can be chained. A handle whose node, document or query is gone is never used
+// for something else: functions refuse it, and xml_last_error() says so.
+//
+// After every call xml_last_error_code() is XmlError.Ok or what went wrong.
+
+[global, bind = typed_gml]
+enum XmlError : int32
+{
+    Ok = 0,
+    Nothing = -1,          // the handle was 0: an earlier call found nothing
+    InvalidHandle = -2,    // the node was removed, its document destroyed, or the number never was a handle
+    WrongType = -3,        // for example an attribute where an element is needed
+    InvalidArgument = -4,
+    OutOfMemory = -5,      // the limit of xml_set_limits, or the device's
+    ParseFailed = -6,      // not well-formed: xml_error_line() and xml_error_column() say where
+    TooDeep = -7,          // more levels than xml_set_limits allows
+    BadEncoding = -8,      // bytes that are not valid in the text's encoding
+    BadQuery = -9,         // XPath: xml_error_column() is the place in the query
+    NotAllowed = -10,      // would not be XML any more, such as a second root element
+    FileNotFound = -11,
+    FileFailed = -12,
+    NotReady = -13         // HTML5: the WebAssembly part hasn't loaded
+}
+
+[global, bind = typed_gml]
+enum XmlType : int32
+{
+    None = 0,
+    Document = 1,
+    Element = 2,
+    Text = 3,
+    CData = 4,
+    Comment = 5,
+    Instruction = 6,   // <?name value?>
+    Declaration = 7,   // <?xml version="1.0"?>
+    Doctype = 8,
+    Attribute = 9
+}
+
+// Add them up: XmlLoad.KeepWhitespace | XmlLoad.Fragment
+[global, bind = typed_gml]
+enum XmlLoad : int32
+{
+    Default = 0,
+    KeepWhitespace = 1,  // keep text between tags that is only spaces and line breaks
+    TrimText = 2,        // remove spaces and line breaks at both ends of every text
+    DropComments = 4,    // comments and instructions are not loaded
+    Fragment = 8         // also accept several root elements, text outside of them, or nothing
+}
+
+// Add them up
+[global, bind = typed_gml]
+enum XmlFormat : int32
+{
+    Default = 0,             // one element per line, indented
+    Raw = 1,                 // no line breaks or indentation at all
+    NoDeclaration = 2,       // leave out <?xml ...?>
+    NoEmptyTags = 4,         // <a></a> instead of <a />
+    AttributesOnLines = 8,   // every attribute on a line of its own
+    SingleQuotes = 16,
+    DropControlCharacters = 32, // leave out characters that XML 1.0 doesn't allow, instead of writing them as &#NN;
+    ByteOrderMark = 64       // for UTF-8; UTF-16 and UTF-32 always have one
+}
+
+[global, bind = typed_gml]
+enum XmlEncoding : int32
+{
+    Auto = 0,          // loading: byte order mark, then the declaration, then UTF-8. Saving: UTF-8
+    UTF8 = 1,
+    UTF16LE = 2,
+    UTF16BE = 3,
+    UTF32LE = 4,
+    UTF32BE = 5,
+    Latin1 = 6,        // ISO-8859-1
+    Windows1252 = 7
+}
+
+// xml_get_info
+[global]
+class `[[XmlInfo]]` prototype Object
+{
+    [field] property documents : real { get; set; } // not yet destroyed
+    [field] property queries : real { get; set; }
+    [field] property handles : real { get; set; }   // nodes and attributes that have a number
+    [field] property bytes : real { get; set; }     // native memory of the documents and queries
+    [field] property peak_bytes : real { get; set; }
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// General
+// ---------------------------------------------------------------------------------------------------------------------
+
+// "GMXML 1.0.0 (pugixml 1.16)"
+[global, bind = typed_gml]
+function xml_get_version() : string;
+
+// Always true, except on HTML5 for a moment when the game starts, in browsers that load the WebAssembly part late
+[global, bind = typed_gml]
+function xml_is_ready() : bool;
+
+// XmlError of the last call
+[global, bind = typed_gml]
+function xml_last_error_code() : int32;
+
+// What went wrong in the last call, with file, line and column for XML that can't be read. "" if it worked
+[global, bind = typed_gml]
+function xml_last_error() : string;
+
+// Line of the last error in the XML text, from 1; 0 = the error is not about a text
+[global, bind = typed_gml]
+function xml_error_line() : int32;
+
+// Character in that line, from 1; for XmlError.BadQuery the character in the query
+[global, bind = typed_gml]
+function xml_error_column() : int32;
+
+// Limits for files from other people. max_depth: levels of elements inside each other (1000). max_megabytes: native memory of all
+// documents together (1024, HTML5 512). 0 = the standard value. Loading fails with TooDeep or OutOfMemory instead of going on
+[global, bind = typed_gml]
+function xml_set_limits(max_depth : int32, max_megabytes : real) : bool;
+
+[global, bind = typed_gml, type_hint = `XmlInfo?`]
+function xml_get_info() : gmval;
+
+// Destroys every document and query. Also runs by itself when the game ends
+[global, finish_fn, bind = typed_gml]
+function xml_shutdown() : unit;
+
+[global, bind = typed_gml]
+function __xml_fail(code : int32, message : string) : real;
+
+// Bytes or handles that the last __xml_save, __xml_collect or __xml_select left
+[global, bind = typed_gml]
+function __xml_take([type_hint = buffer] buffer : gmval) : real;
+
+[global, bind = typed_gml]
+function __xml_take_string() : string;
+
+// The shortest text that is this number again
+[global, bind = typed_gml]
+function xml_number_to_string(value : real) : string;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Documents
+// ---------------------------------------------------------------------------------------------------------------------
+
+[global, bind = typed_gml]
+function __xml_create() : real;
+
+[global, bind = typed_gml]
+function __xml_load_string(text : string, flags : int32) : real;
+
+[global, bind = typed_gml]
+function __xml_load_buffer([type_hint = buffer] buffer : gmval, offset : real, size : real, encoding : int32, flags : int32, source : string) : real;
+
+// A second document with the same content
+[global, bind = typed_gml]
+function xml_clone(document : real) : real;
+
+// Frees a document with all its nodes, or a compiled query. Their handles are refused from now on
+[global, bind = typed_gml]
+function xml_destroy(handle : real) : bool;
+
+// Is this handle still good? Never an error
+[global, bind = typed_gml]
+function xml_exists(handle : real) : bool;
+
+[global, bind = typed_gml]
+function __xml_save(node : real, format : int32, encoding : int32, indent : string) : real;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Reading nodes
+// ---------------------------------------------------------------------------------------------------------------------
+
+// XmlType
+[global, bind = typed_gml]
+function xml_get_type(node : real) : int32;
+
+// Name of an element, attribute or instruction, else ""
+[global, bind = typed_gml]
+function xml_get_name(node : real) : string;
+
+// Value of an attribute, text, CDATA, comment, instruction or doctype. For an element use xml_get_text
+[global, bind = typed_gml]
+function xml_get_value(node : real) : string;
+
+[global, bind = typed_gml]
+function __xml_has_text(node : real) : bool;
+
+// The text of an element, without the text of the elements inside it; for other nodes their value
+[global, bind = typed_gml]
+function __xml_get_text(node : real) : string;
+
+// All text of an element, with the text of the elements inside it
+[global, bind = typed_gml]
+function xml_get_all_text(node : real) : string;
+
+[global, bind = typed_gml]
+function __xml_get_number(node : real, fallback : real) : real;
+
+[global, bind = typed_gml]
+function __xml_get_bool(node : real, fallback : bool) : bool;
+
+// Where the node is, as an XPath: "/map/layer[2]/data". xml_select_first(document, path) finds it again
+[global, bind = typed_gml]
+function xml_get_path(node : real) : string;
+
+// Line of the loaded text in which the node begins. 0 for nodes that were not loaded, or renamed or moved to another document since
+[global, bind = typed_gml]
+function xml_get_line(node : real) : int32;
+
+// 0 for a document, 1 for the root element...
+[global, bind = typed_gml]
+function xml_get_depth(node : real) : int32;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Walking
+// ---------------------------------------------------------------------------------------------------------------------
+
+// The document's root element. Any node of the document will do
+[global, bind = typed_gml]
+function xml_root(node : real) : real;
+
+// The document of a node
+[global, bind = typed_gml]
+function xml_document(node : real) : real;
+
+// The element around a node or attribute; the document for the root element; 0 for a document
+[global, bind = typed_gml]
+function xml_parent(node : real) : real;
+
+[global, bind = typed_gml]
+function __xml_first_child(node : real, name : string) : real;
+
+[global, bind = typed_gml]
+function __xml_last_child(node : real, name : string) : real;
+
+[global, bind = typed_gml]
+function __xml_next(node : real, name : string) : real;
+
+[global, bind = typed_gml]
+function __xml_previous(node : real, name : string) : real;
+
+[global, bind = typed_gml]
+function __xml_child(node : real, name : string, index : int32) : real;
+
+[global, bind = typed_gml]
+function __xml_child_count(node : real, name : string) : int32;
+
+// Like xml_first_child, but nodes of every type count: text, comments...
+[global, bind = typed_gml]
+function xml_first_node(node : real) : real;
+
+[global, bind = typed_gml]
+function xml_last_node(node : real) : real;
+
+// The next node of any type; for an attribute, the next attribute
+[global, bind = typed_gml]
+function xml_next_node(node : real) : real;
+
+[global, bind = typed_gml]
+function xml_previous_node(node : real) : real;
+
+[global, bind = typed_gml]
+function __xml_collect(node : real, what : int32, name : string) : real;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Attributes
+// ---------------------------------------------------------------------------------------------------------------------
+
+[global, bind = typed_gml]
+function xml_attribute_exists(node : real, name : string) : bool;
+
+[global, bind = typed_gml]
+function xml_attribute_count(node : real) : int32;
+
+// The first attribute as a handle; xml_next_node() gives the next one
+[global, bind = typed_gml]
+function xml_attribute_first(node : real) : real;
+
+// One attribute as a handle
+[global, bind = typed_gml]
+function xml_attribute_find(node : real, name : string) : real;
+
+[global, bind = typed_gml]
+function __xml_attribute_get(node : real, name : string, fallback : string) : string;
+
+[global, bind = typed_gml]
+function __xml_attribute_get_number(node : real, name : string, fallback : real) : real;
+
+[global, bind = typed_gml]
+function __xml_attribute_get_bool(node : real, name : string, fallback : bool) : bool;
+
+[global, bind = typed_gml]
+function __xml_attribute_set(node : real, name : string, value : string) : bool;
+
+// false if the element had no such attribute (which is not an error)
+[global, bind = typed_gml]
+function xml_attribute_remove(node : real, name : string) : bool;
+
+// Removes all attributes of an element
+[global, bind = typed_gml]
+function xml_attribute_clear(node : real) : bool;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Changing
+// ---------------------------------------------------------------------------------------------------------------------
+
+// New name for an element, attribute or instruction
+[global, bind = typed_gml]
+function xml_set_name(node : real, name : string) : bool;
+
+[global, bind = typed_gml]
+function __xml_set_value(node : real, value : string) : bool;
+
+[global, bind = typed_gml]
+function __xml_set_text(node : real, text : string) : bool;
+
+[global, bind = typed_gml]
+function __xml_add(parent : real, type : int32, text : string, before : real) : real;
+
+[global, bind = typed_gml]
+function __xml_add_xml(parent : real, text : string, flags : int32, before : real) : real;
+
+[global, bind = typed_gml]
+function __xml_copy(node : real, parent : real, before : real) : real;
+
+[global, bind = typed_gml]
+function __xml_move(node : real, parent : real, before : real) : real;
+
+// Removes a node with everything in it, or an attribute. Their handles are refused from now on
+[global, bind = typed_gml]
+function xml_remove(node : real) : bool;
+
+// Removes everything inside an element or document. Attributes stay
+[global, bind = typed_gml]
+function xml_clear(node : real) : bool;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// XPath
+// ---------------------------------------------------------------------------------------------------------------------
+
+[global, bind = typed_gml]
+function __xml_query_create(xpath : string) : real;
+
+// The query for calls that give XPath as a text: there is one, used again and again
+[global, bind = typed_gml]
+function __xml_query_adhoc(xpath : string) : real;
+
+[global, bind = typed_gml]
+function __xml_query_set_string(query : real, name : string, value : string) : bool;
+
+[global, bind = typed_gml]
+function __xml_query_set_number(query : real, name : string, value : real) : bool;
+
+[global, bind = typed_gml]
+function __xml_query_set_bool(query : real, name : string, value : bool) : bool;
+
+[global, bind = typed_gml]
+function __xml_query_set_nodes(query : real, name : string, [type_hint = buffer] buffer : gmval, count : real) : bool;
+
+[global, bind = typed_gml]
+function __xml_select(query : real, node : real) : real;
+
+[global, bind = typed_gml]
+function __xml_select_first(query : real, node : real) : real;
+
+// 1 = nodes, 2 = number, 3 = text, 4 = true or false, 0 = error
+[global, bind = typed_gml]
+function __xml_query_type(query : real) : int32;
+
+[global, bind = typed_gml]
+function __xml_evaluate_number(query : real, node : real) : real;
+
+[global, bind = typed_gml]
+function __xml_evaluate_string(query : real, node : real) : string;
+
+[global, bind = typed_gml]
+function __xml_evaluate_bool(query : real, node : real) : bool;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Structs
+// ---------------------------------------------------------------------------------------------------------------------
+
+[global, bind = typed_gml]
+function __xml_to_json(node : real, flags : int32, prefix : string, text_key : string, arrays : string) : real;

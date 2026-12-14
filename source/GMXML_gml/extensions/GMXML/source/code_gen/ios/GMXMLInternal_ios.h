@@ -1,0 +1,85 @@
+// ##### extgen :: Auto-generated file do not edit!! #####
+
+#import <Foundation/Foundation.h>
+
+@interface GMXMLInternal : NSObject
+- (char*)__EXT_NATIVE__xml_get_version;
+- (double)__EXT_NATIVE__xml_is_ready;
+- (double)__EXT_NATIVE__xml_last_error_code;
+- (char*)__EXT_NATIVE__xml_last_error;
+- (double)__EXT_NATIVE__xml_error_line;
+- (double)__EXT_NATIVE__xml_error_column;
+- (double)__EXT_NATIVE__xml_set_limits:(double)max_depth arg1:(double)max_megabytes;
+- (double)__EXT_NATIVE__xml_get_info:(char*)__ret_buffer arg1:(double)__ret_buffer_length;
+- (double)__EXT_NATIVE__xml_shutdown;
+- (double)__EXT_NATIVE____xml_fail:(double)code arg1:(char*)message;
+- (double)__EXT_NATIVE____xml_take:(char*)__arg_buffer arg1:(double)__arg_buffer_length;
+- (char*)__EXT_NATIVE____xml_take_string;
+- (char*)__EXT_NATIVE__xml_number_to_string:(double)value;
+- (double)__EXT_NATIVE____xml_create;
+- (double)__EXT_NATIVE____xml_load_string:(char*)text arg1:(double)flags;
+- (double)__EXT_NATIVE____xml_load_buffer:(char*)__arg_buffer arg1:(double)__arg_buffer_length;
+- (double)__EXT_NATIVE__xml_clone:(double)document;
+- (double)__EXT_NATIVE__xml_destroy:(double)handle;
+- (double)__EXT_NATIVE__xml_exists:(double)handle;
+- (double)__EXT_NATIVE____xml_save:(double)node arg1:(double)format arg2:(double)encoding arg3:(char*)indent;
+- (double)__EXT_NATIVE__xml_get_type:(double)node;
+- (char*)__EXT_NATIVE__xml_get_name:(double)node;
+- (char*)__EXT_NATIVE__xml_get_value:(double)node;
+- (double)__EXT_NATIVE____xml_has_text:(double)node;
+- (char*)__EXT_NATIVE____xml_get_text:(double)node;
+- (char*)__EXT_NATIVE__xml_get_all_text:(double)node;
+- (double)__EXT_NATIVE____xml_get_number:(double)node arg1:(double)fallback;
+- (double)__EXT_NATIVE____xml_get_bool:(double)node arg1:(double)fallback;
+- (char*)__EXT_NATIVE__xml_get_path:(double)node;
+- (double)__EXT_NATIVE__xml_get_line:(double)node;
+- (double)__EXT_NATIVE__xml_get_depth:(double)node;
+- (double)__EXT_NATIVE__xml_root:(double)node;
+- (double)__EXT_NATIVE__xml_document:(double)node;
+- (double)__EXT_NATIVE__xml_parent:(double)node;
+- (double)__EXT_NATIVE____xml_first_child:(double)node arg1:(char*)name;
+- (double)__EXT_NATIVE____xml_last_child:(double)node arg1:(char*)name;
+- (double)__EXT_NATIVE____xml_next:(double)node arg1:(char*)name;
+- (double)__EXT_NATIVE____xml_previous:(double)node arg1:(char*)name;
+- (double)__EXT_NATIVE____xml_child:(double)node arg1:(char*)name arg2:(double)index;
+- (double)__EXT_NATIVE____xml_child_count:(double)node arg1:(char*)name;
+- (double)__EXT_NATIVE__xml_first_node:(double)node;
+- (double)__EXT_NATIVE__xml_last_node:(double)node;
+- (double)__EXT_NATIVE__xml_next_node:(double)node;
+- (double)__EXT_NATIVE__xml_previous_node:(double)node;
+- (double)__EXT_NATIVE____xml_collect:(double)node arg1:(double)what arg2:(char*)name;
+- (double)__EXT_NATIVE__xml_attribute_exists:(double)node arg1:(char*)name;
+- (double)__EXT_NATIVE__xml_attribute_count:(double)node;
+- (double)__EXT_NATIVE__xml_attribute_first:(double)node;
+- (double)__EXT_NATIVE__xml_attribute_find:(double)node arg1:(char*)name;
+- (char*)__EXT_NATIVE____xml_attribute_get:(double)node arg1:(char*)name arg2:(char*)fallback;
+- (double)__EXT_NATIVE____xml_attribute_get_number:(double)node arg1:(char*)name arg2:(double)fallback;
+- (double)__EXT_NATIVE____xml_attribute_get_bool:(double)node arg1:(char*)name arg2:(double)fallback;
+- (double)__EXT_NATIVE____xml_attribute_set:(double)node arg1:(char*)name arg2:(char*)value;
+- (double)__EXT_NATIVE__xml_attribute_remove:(double)node arg1:(char*)name;
+- (double)__EXT_NATIVE__xml_attribute_clear:(double)node;
+- (double)__EXT_NATIVE__xml_set_name:(double)node arg1:(char*)name;
+- (double)__EXT_NATIVE____xml_set_value:(double)node arg1:(char*)value;
+- (double)__EXT_NATIVE____xml_set_text:(double)node arg1:(char*)text;
+- (double)__EXT_NATIVE____xml_add:(double)parent arg1:(double)type arg2:(char*)text arg3:(double)before;
+- (double)__EXT_NATIVE____xml_add_xml:(double)parent arg1:(char*)text arg2:(double)flags arg3:(double)before;
+- (double)__EXT_NATIVE____xml_copy:(double)node arg1:(double)parent arg2:(double)before;
+- (double)__EXT_NATIVE____xml_move:(double)node arg1:(double)parent arg2:(double)before;
+- (double)__EXT_NATIVE__xml_remove:(double)node;
+- (double)__EXT_NATIVE__xml_clear:(double)node;
+- (double)__EXT_NATIVE____xml_query_create:(char*)xpath;
+- (double)__EXT_NATIVE____xml_query_adhoc:(char*)xpath;
+- (double)__EXT_NATIVE____xml_query_set_string:(double)query arg1:(char*)name arg2:(char*)value;
+- (double)__EXT_NATIVE____xml_query_set_number:(double)query arg1:(char*)name arg2:(double)value;
+- (double)__EXT_NATIVE____xml_query_set_bool:(double)query arg1:(char*)name arg2:(double)value;
+- (double)__EXT_NATIVE____xml_query_set_nodes:(char*)__arg_buffer arg1:(double)__arg_buffer_length;
+- (double)__EXT_NATIVE____xml_select:(double)query arg1:(double)node;
+- (double)__EXT_NATIVE____xml_select_first:(double)query arg1:(double)node;
+- (double)__EXT_NATIVE____xml_query_type:(double)query;
+- (double)__EXT_NATIVE____xml_evaluate_number:(double)query arg1:(double)node;
+- (char*)__EXT_NATIVE____xml_evaluate_string:(double)query arg1:(double)node;
+- (double)__EXT_NATIVE____xml_evaluate_bool:(double)query arg1:(double)node;
+- (double)__EXT_NATIVE____xml_to_json:(char*)__arg_buffer arg1:(double)__arg_buffer_length;
+- (double)__EXT_NATIVE__GMXML_queue_buffer:(char*)__arg_buffer arg1:(double)__arg_buffer_length;
+@end
+

@@ -1,0 +1,10 @@
+# build trees
+**/source/out/
+**/source/build/
+output/
+# binaries built by CMake into the extension folder
+source/GMXML_gml/extensions/GMXML/*.pdb
+source/GMXML_gml/extensions/GMXML/*.lib
+source/GMXML_gml/extensions/GMXML/*.exp
+.DS_Store
+_work/

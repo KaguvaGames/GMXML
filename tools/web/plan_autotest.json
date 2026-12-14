@@ -1,0 +1,11 @@
+{
+  "timeout": 900000,
+  "steps": [
+    {"until": "shot 6 ", "timeout": 400000}, {"shot": "6_tests"},
+    {"until": "shot 1 ", "timeout": 60000}, {"shot": "1_map"},
+    {"until": "shot 2 ", "timeout": 60000}, {"shot": "2_drawing"},
+    {"until": "shot 3 ", "timeout": 60000}, {"shot": "3_news"},
+    {"until": "shot 4 ", "timeout": 60000}, {"shot": "4_questions"},
+    {"until": "RESULT=", "timeout": 60000}, {"shot": "5_save"}
+  ]
+}

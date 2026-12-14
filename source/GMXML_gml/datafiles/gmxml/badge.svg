@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd" [
+ <!ENTITY gold "#f2b134">
+]>
+<!-- drawn by hand for GMXML -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 400" width="400" height="400">
+  <title>Badge</title>
+  <defs>
+    <style type="text/css"><![CDATA[
+      .ring > circle { stroke-width: 6 }
+    ]]></style>
+  </defs>
+  <g id="ring" class="ring">
+    <circle cx="200" cy="200" r="180" fill="#26466d"/>
+    <circle cx="200" cy="200" r="160" fill="#f2b134"/>
+    <circle cx="200" cy="200" r="146" fill="#1d3557"/>
+  </g>
+  <g id="castle" fill="#e9ecef">
+    <rect x="130" y="180" width="140" height="100"/>
+    <rect x="110" y="140" width="40" height="140"/>
+    <rect x="250" y="140" width="40" height="140"/>
+    <polygon points="105,140 130,95 155,140" fill="#c8553d"/>
+    <polygon points="245,140 270,95 295,140" fill="#c8553d"/>
+    <rect x="182" y="225" width="36" height="55" fill="#5b3a29"/>
+    <circle cx="200" cy="225" r="18" fill="#5b3a29"/>
+  </g>
+  <g id="stars" fill="#f2b134">
+    <polygon points="200,55 206,73 225,73 210,84 216,102 200,91 184,102 190,84 175,73 194,73"/>
+  </g>
+  <text x="200" y="322" text-anchor="middle" fill="#ffffff">Level <tspan font-weight="bold">7</tspan></text>
+</svg>
