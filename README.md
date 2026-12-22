@@ -22,7 +22,7 @@ xml_destroy(_document);
 
 ## Status
 
-Version 1.0.0, tested 2026-12-12 with runtime 2024.14.4.268. Every autotest ends with the same `HASH`, `013da586...`: all platforms read exactly the same.
+Version 1.0.0, tested 2026-12-12 with runtime 2024.14.4.268, on real phones 2026-12-22. Every autotest ends with the same `HASH`, `013da586...`: all platforms read exactly the same.
 
 | Platform | Built | Autotest |
 |---|---|---|
@@ -30,12 +30,13 @@ Version 1.0.0, tested 2026-12-12 with runtime 2024.14.4.268. Every autotest ends
 | macOS (arm64 + x86_64) | yes | 499 passed, 0 failed, on an M1 (arm64) |
 | Linux x64 (glibc 2.34 and newer) | yes | 499 passed, 0 failed, on Ubuntu 24.04 |
 | HTML5 | yes | 499 passed, 0 failed, in headless Edge. No other browser tried |
-| Android (arm64-v8a, armeabi-v7a, x86_64) | yes | 499 passed, 0 failed, on the arm64 Android 15 emulator. The other two are built, not run |
-| iOS | library, and the demo linked as a simulator app | **never run** |
+| Android (arm64-v8a, armeabi-v7a, x86_64) | yes | 499 passed, 0 failed, on the arm64 Android 15 emulator. armeabi-v7a and x86_64 are built, not run |
+| Android, real phone | yes | 499 passed, 0 failed, on a Pixel 9 (Android 17, arm64) |
+| iOS, real phone | yes | 499 passed, 0 failed, on an iPhone 13 |
 
 The C++ alone: 1,736 checks with the address and undefined-behaviour sanitizers on Linux, 0 failed; 12,000 damaged texts and 6,000 damaged queries among them.
 
-Not tried: a real phone, YYC builds, and Opera GX.
+Never tried: YYC builds, Opera GX, browsers other than Edge, and the iOS simulator.
 
 ## The main ideas
 
