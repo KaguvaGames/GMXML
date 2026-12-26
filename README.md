@@ -20,6 +20,20 @@ xml_save_file(_document, "Village.tmx"); // into the save area
 xml_destroy(_document);
 ```
 
+## When to use it
+
+**A good choice for:**
+
+- Reading files made by other programs, such as settings, RSS feeds and level files, and saving them again.
+- Finding things in a large file with one search, instead of walking through it in GML.
+- XML from strangers: it opens no other files or addresses and has limits for depth and memory.
+
+**Better with something else:**
+
+- Your own saves and settings: JSON with json_parse and json_stringify is built in and gives you structs directly.
+- Tiled maps or SVG pictures that you want to show: GMTiled and GMVector read and draw them for you.
+- Reading a large file value by value on Android: each call is slow there, so turn it into a struct in one call.
+
 ## Status
 
 Version 1.0.0, tested 2026-12-12 with runtime 2024.14.4.268, on real phones 2026-12-22. Every autotest ends with the same `HASH`, `013da586...`: all platforms read exactly the same.
