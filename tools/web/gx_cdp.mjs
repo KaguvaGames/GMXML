@@ -8,7 +8,7 @@
 //   {"click": [x, y]}                       mouse click (CSS pixels)
 //   {"shot": "name"}                        screenshot -> name.png
 //   {"until": "text", "timeout": ms}        wait until a console line contains text
-// Writes <outdir>/console.txt. Based on GameNetworkingSockets/tools/html5_check/cdp.mjs.
+// Writes <outdir>/console.txt.
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";

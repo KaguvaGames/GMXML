@@ -4,7 +4,7 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 WORK="${1:-$LOCALAPPDATA/Temp/gmx_gmxml_web}/compare"
 mkdir -p "$WORK"
 PORT=$((20000 + RANDOM % 20000))
-python "$ROOT/../GameNetworkingSockets/tools/html5_check/serve.py" "$ROOT" $PORT > "$WORK/serve.log" 2>&1 &
+python "$ROOT/tools/web/serve.py" "$ROOT" $PORT > "$WORK/serve.log" 2>&1 &
 SERVER=$!
 sleep 1
 echo '{"timeout": 200000, "steps": [{"until": "CMP DONE", "timeout": 180000}]}' > "$WORK/plan.json"
