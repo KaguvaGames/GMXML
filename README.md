@@ -192,10 +192,10 @@ After an extgen run: `tools/mac/extgen.sh`, `tools/mac/pull_generated.sh`, and `
 
 ## Support
 
-GMXML is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+GMXML is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva
 on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
 
 ## Licence
 
-GMXML: free to use, also in games you sell. Your game's credits must say "Uses GMXML by Kaguva Games". See [LICENSE](LICENSE).
+GMXML: free to use, also in games you sell. Your game's credits must say "Uses GMXML by Kaguva". See [LICENSE](LICENSE).
 Contains pugixml, Copyright (c) 2006-2026 Arseny Kapoulkine, MIT. Both texts are in LICENSE; give them with your game.
